@@ -1,0 +1,20 @@
+[Unit]
+Description=Receipt extraction service (Qwen2-VL-7B, 4-bit)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=receipts
+WorkingDirectory=/opt/receipt-verification-agent
+ExecStart=/opt/receipt-verification-agent/.venv/bin/python -m service.app
+Restart=always
+RestartSec=5
+# Hardening: the service only needs its own directory and the model cache.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/opt/receipt-verification-agent /tmp
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

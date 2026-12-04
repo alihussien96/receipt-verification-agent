@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+*.env
+*.session
+*.db
+*.db-wal
+*.db-shm
+models/
+*.safetensors
+*.bin
+data/
